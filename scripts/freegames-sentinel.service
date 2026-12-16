@@ -1,0 +1,24 @@
+[Unit]
+Description=FreeGames Sentinel Discord bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sentinel
+Group=sentinel
+WorkingDirectory=/opt/freegames-sentinel
+EnvironmentFile=/etc/freegames-sentinel.env
+Environment=DATA_DIR=/var/lib/freegames-sentinel
+StateDirectory=freegames-sentinel
+ExecStart=/opt/freegames-sentinel/.venv/bin/python main.py run
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Übersicht · FreeGames Sentinel</title>
+  <link rel="icon" href="/assets/sentinel.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <script type="module" src="/assets/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Zum Inhalt springen</a>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="FreeGames Sentinel, Startseite">
+      <span class="brand-icon" aria-hidden="true"><i></i></span>
+      <span>FreeGames <strong>Sentinel</strong></span>
+    </a>
+    <nav aria-label="Dashboard">
+      <a href="#overview" data-page="overview"><span aria-hidden="true">▦</span>Übersicht</a>
+      <a href="#feed" data-page="feed"><span aria-hidden="true">▤</span>Live Feed</a>
+      <a href="#sources" data-page="sources"><span aria-hidden="true">◉</span>Datenquellen</a>
+      <a href="#settings" data-page="settings"><span aria-hidden="true">⚙</span>Server-Einstellungen</a>
+      <a href="#analytics" data-page="analytics"><span aria-hidden="true">▥</span>Analytics</a>
+      <a href="#logs" data-page="logs"><span aria-hidden="true">▧</span>Systemprotokoll</a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="connection-dot" id="connection-dot"></span>
+      <div><div class="connection-label" id="connection-label">Dashboard verbindet …</div><small>FreeGames Sentinel 1.0.0</small></div>
+    </div>
+  </aside>
+  <main id="content" class="main">
+    <header class="topbar"><span class="crumb">Dashboard <span aria-hidden="true">/</span> <b id="crumb-page">Übersicht</b></span><span class="region" id="region" hidden></span></header>
+    <div class="page">
+      <div class="title-row">
+        <div><h1 id="page-title" tabindex="-1">Übersicht</h1><p id="page-subtitle"></p></div>
+        <button id="refresh" class="button secondary" type="button"><span aria-hidden="true">↻</span> Aktualisieren</button>
+      </div>
+      <p id="error" class="notice error" role="alert" hidden></p>
+      <p id="loading" class="notice" role="status">Dashboard-Daten werden geladen …</p>
+      <section id="panel" aria-labelledby="page-title"></section>
+    </div>
+  </main>
+  <template id="overview">
+    <div class="system-card">
+      <div class="system-primary">
+        <div class="card-label">Scanbetrieb</div>
+        <div class="system-state" id="scanner-state"></div>
+        <p id="scanner-detail"></p>
+        <div class="system-facts">
+          <div><span class="muted">Nächster Scan</span><strong id="next-scan"></strong></div>
+          <div><span class="muted">Laufzeit</span><strong id="uptime"></strong></div>
+        </div>
+      </div>
+      <div class="system-side">
+        <div class="card-label">Discord</div>
+        <div id="discord-state"></div>
+        <p id="discord-detail"></p>
+        <div class="source-facts" id="source-facts"></div>
+        <a href="#sources">Datenquellen ansehen <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="metrics" id="metrics"></div>
+    <div class="section-title"><h2>Aktuelle Angebote</h2><a href="#feed">Zum Live Feed <span aria-hidden="true">→</span></a></div>
+    <div class="offers" id="recent"></div>
+  </template>
+  <template id="feed">
+    <div class="toolbar">
+      <label class="search">Spiel suchen<input id="feed-search" type="search" placeholder="Spieltitel eingeben" maxlength="120"></label>
+      <label>Plattform<select id="feed-platform"><option value="">Alle Plattformen</option></select></label>
+      <label>Angebotstyp<select id="feed-kind"><option value="">Alle Angebotstypen</option></select></label>
+      <label>Status<select id="feed-state"><option value="active">Jetzt verfügbar</option><option value="upcoming">Kommend</option><option value="ending">Endet bald</option><option value="history">Abgelaufen</option></select></label>
+    </div>
+    <p id="feed-count" class="results" role="status"></p>
+    <div class="offers" id="feed-results"></div>
+    <div class="pager" id="feed-pager" hidden></div>
+  </template>
+  <template id="sources"><div id="source-content"></div></template>
+  <template id="settings">
+    <div class="toolbar"><label class="search">Discord-Server<select id="guild-picker"></select></label></div>
+    <div id="settings-content"></div>
+  </template>
+  <template id="analytics"><div class="metrics" id="analysis-metrics"></div><div class="analytics-grid" id="analysis-graphs"></div></template>
+  <template id="logs">
+    <div class="toolbar">
+      <label>Stufe<select id="log-level"><option value="">Alle Stufen</option><option value="ERROR">Fehler</option><option value="WARNING">Warnung</option><option value="INFO">Information</option><option value="DEBUG">Debug</option></select></label>
+      <label class="search">Protokoll durchsuchen<input id="log-search" type="search" maxlength="120" placeholder="Quelle oder Ereignis"></label>
+    </div>
+    <p id="log-count" class="results" role="status"></p>
+    <div id="log-results"></div>
+    <div class="pager" id="log-pager" hidden></div>
+  </template>
+</body>
+</html>
